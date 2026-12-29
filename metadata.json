@@ -1,0 +1,6 @@
+{
+  "name": "Promptário",
+  "description": "Diretório aberto de comandos /prompt estruturados para ChatGPT, Claude, Gemini e geradores de imagem, com filtro por categoria, personalizador de variáveis e cópia rápida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

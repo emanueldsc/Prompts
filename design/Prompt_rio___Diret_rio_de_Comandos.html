@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promptário — Comandos /prompt para Criar Todo Tipo de Conteúdo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4c788d2ed6883253===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-amber': '#EA580C',
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#C1BEFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#6B2200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#913200',
+        'light-on-tertiary-container': '#FFB396',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C7C4D7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/60">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#topo" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tracking-tight">Promptário</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+          <a href="#comandos" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Comandos</a>
+          <a href="#dicas" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Dicas de Prompt</a>
+          <a href="#estrutura" data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">markdown</span>
+            <span>YAML + MD</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+      <!-- Hero + Search & Category Filters -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pt-12 pb-10 md:pt-16 md:pb-12">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/80 w-fit">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Biblioteca aberta para ChatGPT, Claude e geradores de imagem</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Comandos <span class="font-mono text-light-secondary">/prompt</span> para criar qualquer tipo de conteúdo.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Copie comandos estruturados em um clique, adapte as variáveis ao seu objetivo e aprenda a escrever prompts que geram textos, artes, roteiros, estudos e estratégias com mais precisão.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="mt-8 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="command-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full max-w-2xl rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-light-on-surface-variant mr-3" aria-hidden="true">search</span>
+            <input id="command-search-input" type="search" aria-label="Buscar comandos e prompts" placeholder="Buscar por /comando, artigo, arte, roteiro, estudo..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Buscar" class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-sm">Buscar</span>
+            </button>
+          </form>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-1">
+            <div role="group" aria-label="Filtrar por categoria" class="flex flex-wrap items-center gap-gutter-sm">
+              <button data-filter-category="todos" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Todos os comandos</span>
+              </button>
+
+              <button data-filter-category="artes" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Artes &amp; Visuais</span>
+              </button>
+
+              <button data-filter-category="textos" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Textos &amp; Copy</span>
+              </button>
+
+              <button data-filter-category="social" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Redes &amp; Vídeo</span>
+              </button>
+
+              <button data-filter-category="estrategia" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Estratégia &amp; Ideias</span>
+              </button>
+
+              <button data-filter-category="produtividade" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Produtividade</span>
+              </button>
+            </div>
+
+            <p id="results-counter" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">
+              Mostrando 8 de 8 comandos
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Commands Directory Grid -->
+      <section id="comandos" class="max-w-6xl mx-auto px-gutter-lg pb-16">
+        <div id="commands-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+
+          <!-- Command 1: /brandkit -->
+          <article data-command-card data-category="estrategia" data-search="/brandkit id visual identidade visual logo marca cores fontes aplicações" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/brandkit</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / Gemini</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Identidade Visual Completa a partir do Logo</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Estratégia &amp; Ideias</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Transforma o logo da marca em identidade visual completa com paleta de cores, tipografia, tom visual e aplicações práticas.
+            </p>
+
+            <div id="prompt-panel-1" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">brandkit.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Anexe o logo + preencha [campos]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-1">/brandkit
+Analise o logo enviado e crie uma Identidade Visual completa para a marca.
+
+Segmento da marca: [ex: cafeteria artesanal, clínica odontológica]
+Personalidade desejada: [ex: acolhedora, moderna, sofisticada]
+
+Entregue:
+1. Paleta de cores em HEX (primária, secundária, fundo e destaque)
+2. Combinação de 2 fontes (títulos e textos) com estilo compatível
+3. Direção fotográfica e elementos gráficos de apoio
+4. Sugestões de aplicação em papelaria, redes sociais e embalagem.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-1" data-toggle-prompt="prompt-panel-1" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-1" data-command-name="/brandkit" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 2: /bilboard -->
+          <article data-command-card data-category="artes" data-search="/bilboard billboard outdoor mídia exterior anúncio profissional" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/bilboard</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT + Gerador de Imagem</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Anúncio Profissional para Outdoor</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Artes &amp; Visuais</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Transforma um anúncio simples em uma peça de alto impacto com leitura rápida à distância, pronta para outdoor e mídia exterior.
+            </p>
+
+            <div id="prompt-panel-7" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">bilboard.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Substitua os campos [entre colchetes]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-7">/bilboard
+Transforme o rascunho/anúncio enviado em um layout profissional para outdoor (mídia exterior).
+
+Marca/Produto: [nome e oferta principal]
+Mensagem-chave: [máximo 6 palavras para leitura em 3 segundos]
+
+Diretrizes:
+- Proporção horizontal ampla (3:1 ou 16:9)
+- Tipografia bold de altíssimo contraste e leitura à distância
+- Hierarquia limpa: imagem protagonista + headline curta + logo/contato discreto
+- Iluminação publicitária nítida e zero poluição visual.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-7" data-toggle-prompt="prompt-panel-7" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-7" data-command-name="/bilboard" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 2: /artigo-blog -->
+          <article data-command-card data-category="textos" data-search="/artigo-blog artigo blog newsletter redação texto seo conteúdo" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/artigo-blog</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / Claude</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Artigo Estruturado para Blog ou Newsletter</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Textos &amp; Copy</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Escreve textos longos com gancho inicial, subtítulos escaneáveis, exemplos práticos e conclusão clara sem soar robótico.
+            </p>
+
+            <div id="prompt-panel-2" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">artigo-blog.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Substitua os campos [entre colchetes]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-2">/artigo-blog
+Atue como Editor e Redator Sênior com linguagem natural e objetiva.
+
+Tema: [assunto do artigo]
+Público-alvo: [quem vai ler]
+Tom: [ex: didático, conversacional, analítico]
+Tamanho aproximado: [ex: 800 palavras]
+
+Entregue:
+- 3 opções de título chamativo e claro
+- Introdução curta que conecte com um problema real
+- Desenvolvimento com subtítulos (H2) e listas práticas
+- Fechamento com próximo passo ou pergunta para debate.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-2" data-toggle-prompt="prompt-panel-2" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-2" data-command-name="/artigo-blog" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 4: /packshot -->
+          <article data-command-card data-category="artes" data-search="/packshot remove background produto catálogo vendas fundo branco estúdio" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/packshot</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / Gerador de Imagem</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Packshot Profissional para Catálogo</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Artes &amp; Visuais</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Remove o fundo da foto original do produto e gera uma imagem limpa de estúdio pronta para catálogo de vendas e e-commerce.
+            </p>
+
+            <div id="prompt-panel-3" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">packshot.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Anexe a foto do produto</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-3">/packshot
+Remova completamente o background da foto do produto enviada e crie um packshot profissional de estúdio para catálogo de vendas.
+
+Fundo desejado: [ex: branco puro #FFFFFF ou cinza neutro suave]
+Sombra: [ex: sombra de contato natural sutil na base]
+
+Mantenha rótulos, cores, textura e proporções do produto 100% fiéis ao original, com iluminação comercial uniforme e recorte nítido.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-3" data-toggle-prompt="prompt-panel-3" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-3" data-command-name="/packshot" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 5: /ugc -->
+          <article data-command-card data-category="social" data-search="/ugc cena realista uso produto dia a dia vendas social media" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/ugc</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / Gerador de Imagem</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Cena Realista de Uso no Dia a Dia</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Redes &amp; Vídeo</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Transforma a foto do produto em uma cena espontânea e realista de uso cotidiano, ideal para gerar prova social e vendas.
+            </p>
+
+            <div id="prompt-panel-8" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">ugc.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Anexe a foto do produto</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-8">/ugc
+Transforme a foto do produto enviada em uma cena realista estilo UGC (conteúdo gerado por usuário) para venda no dia a dia.
+
+Ambiente: [ex: bancada de cozinha iluminada pela manhã, mesa de café]
+Pessoa/Ação: [ex: mãos segurando o produto em uso natural]
+
+Estilo: fotografia autêntica de smartphone em luz natural, profundidade de campo realista, sem aparência artificial de estúdio, mantendo o produto fiel ao original.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-8" data-toggle-prompt="prompt-panel-8" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-8" data-command-name="/ugc" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 4: /resumo-estudo -->
+          <article data-command-card data-category="produtividade" data-search="/resumo-estudo resumo livro artigo estudo aprendizado produtividade flashcards" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/resumo-estudo</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / Claude</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Resumo Estruturado e Guia de Estudo</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Produtividade</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Transforma textos longos, aulas ou documentos em síntese por tópicos, conceitos-chave e perguntas de revisão prática.
+            </p>
+
+            <div id="prompt-panel-4" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">resumo-estudo.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Substitua os campos [entre colchetes]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-4">/resumo-estudo
+Atue como Tutor Didático e sintetize o conteúdo abaixo sem perder rigor.
+
+Material: [cole o texto, transcrição ou tema]
+Nível do leitor: [iniciante, intermediário ou avançado]
+
+Entregue:
+1. Resumo executivo em até 5 linhas
+2. Principais conceitos explicados com analogias simples
+3. Pontos de atenção ou erros comuns sobre o tema
+4. 3 perguntas rápidas para testar o entendimento.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-4" data-toggle-prompt="prompt-panel-4" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-4" data-command-name="/resumo-estudo" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 5: /adshot -->
+          <article data-command-card data-category="artes" data-search="/adshot anúncio premium rede social foto simples instagram tráfego pago artes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/adshot</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT / IA de Imagem</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Anúncio Premium para Redes Sociais</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Artes &amp; Visuais</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Transforma uma foto simples em um anúncio premium pronto para usar em rede social, com iluminação de campanha, composição e espaço para copy.
+            </p>
+
+            <div id="prompt-panel-5" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">adshot.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Substitua os campos [entre colchetes]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-5">/adshot
+Transforme a foto simples em anexo em um anúncio premium pronto para usar em rede social.
+
+Produto ou serviço: [descreva o item da foto]
+Formato: [4:5 para Feed ou 9:16 para Stories/Reels]
+Clima visual: [editorial sofisticado, vibrante ou minimalista]
+Área livre para texto: [topo ou base, com fundo limpo para headline]
+
+Aplique direção de arte publicitária, iluminação cinematográfica, contraste equilibrado e acabamento de campanha paga, preservando a fidelidade real do produto.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-5" data-toggle-prompt="prompt-panel-5" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-5" data-command-name="/adshot" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Command 6: /roteiro-reels -->
+          <article data-command-card data-category="social" data-search="/roteiro-reels vídeo curto tiktok shorts gancho cena social media" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary/50 transition-colors duration-state-change ease-state-change">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-md" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-md whitespace-nowrap">/roteiro-reels</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ChatGPT</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface mt-1">Roteiro de Vídeo Curto (Reels/TikTok)</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm shrink-0">Redes &amp; Vídeo</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Escreve roteiro de 30 segundos com gancho visual nos 3 primeiros segundos, texto na tela e ritmo de cortes dinâmico.
+            </p>
+
+            <div id="prompt-panel-6" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant/70 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">roteiro-reels.md</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Substitua os campos [entre colchetes]</span>
+              </div>
+              <pre class="font-mono text-mono-sm text-light-on-surface whitespace-pre-wrap break-words leading-relaxed"><code id="prompt-code-6">/roteiro-reels
+Crie um roteiro de 30 segundos para Reels/TikTok com foco em retenção.
+
+Produto ou ideia: [tema do vídeo]
+Estilo de gravação: [falando para câmera, B-roll com narração ou tutorial rápido]
+
+Estruture em tabela com 3 colunas:
+- Tempo (0-3s, 3-12s, 12-24s, 24-30s)
+- O que aparece na tela (cena + texto grande)
+- Fala ou narração exata.</code></pre>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+              <button type="button" aria-expanded="false" aria-controls="prompt-panel-6" data-toggle-prompt="prompt-panel-6" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg toggle-icon" aria-hidden="true">expand_more</span>
+                <span data-design-text-token="label-lg" class="toggle-label">Ver prompt</span>
+              </button>
+              <button type="button" data-copy-target="prompt-code-6" data-command-name="/roteiro-reels" class="copy-btn inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg" class="copy-label">Copiar</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Empty State (shown when search/filter finds nothing) -->
+        <div id="empty-state" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Nenhum comando encontrado</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tente buscar por outro termo ou limpe os filtros para ver todos os comandos disponíveis.</p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Limpar filtros</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Prompt Writing Tips Section -->
+      <section id="dicas" class="bg-light-surface-container-low border-y border-light-outline-variant/60 py-16">
+        <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary uppercase tracking-wider">Guia prático</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Dicas para escrever prompts melhores em qualquer área
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Bons comandos não dependem de palavras mágicas, mas de direção clara. Aplique estes quatro pilares para gerar textos, imagens, roteiros ou análises.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Tip 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_celebrate</span>
+                </span>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">Pilar 1</span>
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface text-balance">Defina o papel e o formato final</h3>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Comece dizendo quem a IA deve incorporar (ex: Editor, Diretor de Arte ou Tutor) e o entregável exato: artigo, carrossel, imagem 16:9 ou resumo em tópicos.
+              </p>
+            </article>
+
+            <!-- Tip 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+                </span>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">Pilar 2</span>
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Troque pedidos vagos por critérios concretos</h3>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Em vez de pedir algo &#34;bom e criativo&#34;, especifique tom de voz, limite de palavras, iluminação, estilo visual ou estrutura de tópicos que você espera receber.
+              </p>
+            </article>
+
+            <!-- Tip 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                </span>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">Pilar 3</span>
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Dê contexto de público e objetivo</h3>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Informe quem vai consumir o conteúdo e o que a pessoa precisa entender, sentir ou fazer depois. Quanto mais claro o contexto, menos genérica é a resposta.
+              </p>
+            </article>
+
+            <!-- Tip 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">data_object</span>
+                </span>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">Pilar 4</span>
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Padronize com variáveis [entre colchetes]</h3>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Transforme seus prompts recorrentes em comandos <span class="font-mono text-mono-sm text-light-primary">/atalho</span> com campos claros para reaproveitar em segundos em qualquer projeto.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Markdown + YAML Workflow Strip -->
+      <section id="estrutura" class="max-w-6xl mx-auto px-gutter-lg py-16">
+        <div class="rounded-lg bg-light-primary-container text-light-on-primary p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary-container uppercase tracking-wider">Feito para crescer no GitHub Pages</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
+              Adicione novos comandos via Markdown + YAML
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/90 text-pretty">
+              Cada comando vive em seu próprio arquivo <span class="font-mono text-mono-sm">.md</span> com cabeçalho YAML. Basta criar um novo arquivo na pasta de prompts, rodar o build estático e publicar no GitHub Pages.
+            </p>
+          </div>
+
+          <div class="w-full lg:w-auto lg:min-w-[380px] rounded-md bg-light-on-surface/95 text-light-surface p-gutter-md border border-light-on-primary-container/30">
+            <div class="flex items-center justify-between mb-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">prompts/novo-comando.md</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary/80">YAML Frontmatter</span>
+            </div>
+            <pre class="font-mono text-mono-sm text-light-surface whitespace-pre-wrap leading-relaxed"><code>---
+comando: &#34;/novo-comando&#34;
+titulo: &#34;Título curto do comando&#34;
+categoria: &#34;artes&#34;
+ferramenta: &#34;ChatGPT + Midjourney&#34;
+---
+Escreva aqui o prompt completo com [variáveis]...</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/60 bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg pt-gutter-lg pb-24 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Promptário · Diretório aberto de comandos <span class="font-mono text-mono-sm text-light-primary">/prompt</span> para GitHub Pages.
+        </p>
+        <a href="#topo" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+          <span>Voltar ao topo</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
+
+    <!-- Live Copy Toast -->
+    <div id="copy-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-gutter-sm px-5 py-3 rounded-full bg-light-primary text-light-on-primary shadow-lg">
+      <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">check_circle</span>
+      <span id="copy-toast-text" data-design-text-token="label-lg" class="font-body text-label-lg">Comando copiado!</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeCategory = 'todos';
+      var searchInput = document.getElementById('command-search-input');
+      var searchForm = document.getElementById('command-search-form');
+      var filterButtons = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('[data-command-card]');
+      var counterEl = document.getElementById('results-counter');
+      var emptyState = document.getElementById('empty-state');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var toastEl = document.getElementById('copy-toast');
+      var toastTextEl = document.getElementById('copy-toast-text');
+      var toastTimer = null;
+
+      function applyFilters() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var cardCat = card.getAttribute('data-category') || '';
+          var cardText = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+          var matchesCategory = activeCategory === 'todos' || cardCat === activeCategory;
+          var matchesQuery = !query || cardText.indexOf(query) !== -1;
+
+          if (matchesCategory && matchesQuery) {
+            card.hidden = false;
+            visibleCount += 1;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        counterEl.textContent = 'Mostrando ' + visibleCount + ' de ' + cards.length + ' comandos';
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-filter-category') || 'todos';
+          filterButtons.forEach(function (b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              b.className = 'filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change';
+            } else {
+              b.className = 'filter-chip inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          var allBtn = document.querySelector('[data-filter-category="todos"]');
+          if (allBtn) allBtn.click();
+        });
+      }
+
+      // Inline Accordion Toggle for Prompt Preview
+      document.querySelectorAll('[data-toggle-prompt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-prompt');
+          var panel = document.getElementById(targetId);
+          if (!panel) return;
+          var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          panel.hidden = isExpanded;
+          var label = btn.querySelector('.toggle-label');
+          var icon = btn.querySelector('.toggle-icon');
+          if (label) label.textContent = isExpanded ? 'Ver prompt' : 'Ocultar prompt';
+          if (icon) icon.textContent = isExpanded ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      // Copy to Clipboard + Toast Feedback
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 2200);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var codeId = btn.getAttribute('data-copy-target');
+          var cmdName = btn.getAttribute('data-command-name') || 'Prompt';
+          var codeEl = document.getElementById(codeId);
+          if (!codeEl) return;
+          var text = codeEl.textContent || '';
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+
+          var label = btn.querySelector('.copy-label');
+          var icon = btn.querySelector('.copy-icon');
+          if (label) label.textContent = 'Copiado!';
+          if (icon) icon.textContent = 'check';
+          showToast(cmdName + ' copiado para a área de transferência');
+
+          setTimeout(function () {
+            if (label) label.textContent = 'Copiar';
+            if (icon) icon.textContent = 'content_copy';
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
