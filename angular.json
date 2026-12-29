@@ -56,6 +56,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "pages": {
+              "outputMode": "static",
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": false
+              }
             }
           },
           "defaultConfiguration": "production"
